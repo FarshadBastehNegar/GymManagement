@@ -1,0 +1,65 @@
+@page "{id:int}"
+@model GymManagementRazor.Pages.MembershipPlans.DetailsModel
+@{
+    ViewData["Title"] = "جزئیات پلن";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">جزئیات پلن</h1>
+    <div>
+        <a asp-page="Edit" asp-route-id="@Model.MembershipPlan.Id" class="btn btn-primary">ویرایش</a>
+        <a asp-page="Index" class="btn btn-outline-secondary">بازگشت</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header"><h2 class="h5 mb-0">اطلاعات پلن</h2></div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5">نام</dt>
+                    <dd class="col-7">@Model.MembershipPlan.Name</dd>
+                    <dt class="col-5">مدت</dt>
+                    <dd class="col-7">@Model.MembershipPlan.DurationInDays روز</dd>
+                    <dt class="col-5">قیمت</dt>
+                    <dd class="col-7">@PersianDateHelper.ToCurrency(Model.MembershipPlan.Price)</dd>
+                    <dt class="col-5">وضعیت</dt>
+                    <dd class="col-7">@(Model.MembershipPlan.IsActive ? "فعال" : "غیرفعال")</dd>
+                    <dt class="col-5">توضیحات</dt>
+                    <dd class="col-7">@Model.MembershipPlan.Description</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header"><h2 class="h5 mb-0">اشتراک‌های ثبت‌شده با این پلن</h2></div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>عضو</th>
+                                <th>شروع</th>
+                                <th>پایان</th>
+                                <th>وضعیت</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.MembershipPlan.Subscriptions.OrderByDescending(x => x.StartDate))
+                        {
+                            <tr>
+                                <td>@item.Member?.FullName</td>
+                                <td>@PersianDateHelper.ToPersianDate(item.StartDate)</td>
+                                <td>@PersianDateHelper.ToPersianDate(item.EndDate)</td>
+                                <td><span class="badge @UiHelper.SubscriptionStatusBadgeClass(item.Status, item.EndDate)">@UiHelper.SubscriptionStatusText(item.Status, item.EndDate)</span></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

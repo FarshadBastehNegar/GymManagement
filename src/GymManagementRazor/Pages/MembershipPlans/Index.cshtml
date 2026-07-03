@@ -1,0 +1,49 @@
+@page
+@model GymManagementRazor.Pages.MembershipPlans.IndexModel
+@{
+    ViewData["Title"] = "پلن‌های عضویت";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">پلن‌های عضویت</h1>
+        <p class="text-muted mb-0">تعریف قیمت و مدت اشتراک‌های باشگاه</p>
+    </div>
+    <a asp-page="Create" class="btn btn-primary">پلن جدید</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>نام پلن</th>
+                        <th>مدت</th>
+                        <th>قیمت</th>
+                        <th>وضعیت</th>
+                        <th>تعداد اشتراک</th>
+                        <th class="text-center">عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.MembershipPlans)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.Name</td>
+                        <td>@item.DurationInDays روز</td>
+                        <td>@PersianDateHelper.ToCurrency(item.Price)</td>
+                        <td>@(item.IsActive ? "فعال" : "غیرفعال")</td>
+                        <td>@item.Subscriptions.Count</td>
+                        <td class="text-center action-links">
+                            <a asp-page="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">جزئیات</a>
+                            <a asp-page="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">ویرایش</a>
+                            <a asp-page="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">حذف</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

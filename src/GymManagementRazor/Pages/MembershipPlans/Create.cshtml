@@ -1,0 +1,52 @@
+@page
+@model GymManagementRazor.Pages.MembershipPlans.CreateModel
+@{
+    ViewData["Title"] = "ثبت پلن جدید";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">ثبت پلن جدید</h1>
+    <a asp-page="Index" class="btn btn-outline-secondary">بازگشت</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-12 col-md-6">
+                <label asp-for="MembershipPlan.Name" class="form-label"></label>
+                <input asp-for="MembershipPlan.Name" class="form-control" />
+                <span asp-validation-for="MembershipPlan.Name" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-3">
+                <label asp-for="MembershipPlan.DurationInDays" class="form-label"></label>
+                <input asp-for="MembershipPlan.DurationInDays" class="form-control" />
+                <span asp-validation-for="MembershipPlan.DurationInDays" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-3">
+                <label asp-for="MembershipPlan.Price" class="form-label"></label>
+                <input asp-for="MembershipPlan.Price" class="form-control" />
+                <span asp-validation-for="MembershipPlan.Price" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="MembershipPlan.Description" class="form-label"></label>
+                <textarea asp-for="MembershipPlan.Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="MembershipPlan.Description" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <div class="form-check">
+                    <input asp-for="MembershipPlan.IsActive" class="form-check-input" />
+                    <label asp-for="MembershipPlan.IsActive" class="form-check-label"></label>
+                </div>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">ثبت پلن</button>
+                <a asp-page="Index" class="btn btn-outline-secondary">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

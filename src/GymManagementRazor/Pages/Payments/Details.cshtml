@@ -1,0 +1,35 @@
+@page "{id:int}"
+@model GymManagementRazor.Pages.Payments.DetailsModel
+@{
+    ViewData["Title"] = "جزئیات پرداخت";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">جزئیات پرداخت</h1>
+    <div>
+        <a asp-page="Edit" asp-route-id="@Model.Payment.Id" class="btn btn-primary">ویرایش</a>
+        <a asp-page="Index" class="btn btn-outline-secondary">بازگشت</a>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header"><h2 class="h5 mb-0">اطلاعات پرداخت</h2></div>
+    <div class="card-body">
+        <dl class="row mb-0">
+            <dt class="col-sm-3">عضو</dt>
+            <dd class="col-sm-9">@Model.Payment.Member?.FullName</dd>
+            <dt class="col-sm-3">اشتراک</dt>
+            <dd class="col-sm-9">@(Model.Payment.Subscription?.MembershipPlan?.Name ?? "بدون اتصال به اشتراک")</dd>
+            <dt class="col-sm-3">مبلغ</dt>
+            <dd class="col-sm-9">@PersianDateHelper.ToCurrency(Model.Payment.Amount)</dd>
+            <dt class="col-sm-3">تاریخ پرداخت</dt>
+            <dd class="col-sm-9">@PersianDateHelper.ToPersianDate(Model.Payment.PaymentDate)</dd>
+            <dt class="col-sm-3">روش پرداخت</dt>
+            <dd class="col-sm-9">@UiHelper.GetDisplayName(Model.Payment.Method)</dd>
+            <dt class="col-sm-3">کد پیگیری</dt>
+            <dd class="col-sm-9">@Model.Payment.TrackingCode</dd>
+            <dt class="col-sm-3">توضیحات</dt>
+            <dd class="col-sm-9">@Model.Payment.Description</dd>
+        </dl>
+    </div>
+</div>

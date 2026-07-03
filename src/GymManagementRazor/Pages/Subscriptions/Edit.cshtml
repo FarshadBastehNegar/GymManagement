@@ -1,0 +1,52 @@
+@page "{id:int}"
+@model GymManagementRazor.Pages.Subscriptions.EditModel
+@{
+    ViewData["Title"] = "ویرایش اشتراک";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">ویرایش اشتراک</h1>
+    <a asp-page="Index" class="btn btn-outline-secondary">بازگشت</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <input type="hidden" asp-for="Subscription.Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Subscription.MemberId" class="form-label"></label>
+                <select asp-for="Subscription.MemberId" asp-items="Model.MemberOptions" class="form-select"></select>
+                <span asp-validation-for="Subscription.MemberId" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Subscription.MembershipPlanId" class="form-label"></label>
+                <select asp-for="Subscription.MembershipPlanId" asp-items="Model.PlanOptions" class="form-select"></select>
+                <span asp-validation-for="Subscription.MembershipPlanId" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="Subscription.StartDate" class="form-label"></label>
+                <input asp-for="Subscription.StartDate" class="form-control" />
+                <span asp-validation-for="Subscription.StartDate" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="Subscription.EndDate" class="form-label"></label>
+                <input asp-for="Subscription.EndDate" class="form-control" />
+                <span asp-validation-for="Subscription.EndDate" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="Subscription.Status" class="form-label"></label>
+                <select asp-for="Subscription.Status" asp-items="Html.GetEnumSelectList<SubscriptionStatus>()" class="form-select"></select>
+                <span asp-validation-for="Subscription.Status" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+                <a asp-page="Index" class="btn btn-outline-secondary">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,25 @@
+@page "{id:int}"
+@model GymManagementRazor.Pages.MembershipPlans.DeleteModel
+@{
+    ViewData["Title"] = "حذف پلن";
+}
+
+<div class="card shadow-sm border-danger">
+    <div class="card-header">
+        <h1 class="h4 mb-0 text-danger">حذف پلن عضویت</h1>
+    </div>
+    <div class="card-body">
+        <p>آیا از حذف یا غیرفعال‌سازی این پلن مطمئن هستید؟</p>
+        <dl class="row">
+            <dt class="col-sm-2">نام پلن</dt>
+            <dd class="col-sm-10">@Model.MembershipPlan.Name</dd>
+            <dt class="col-sm-2">قیمت</dt>
+            <dd class="col-sm-10">@PersianDateHelper.ToCurrency(Model.MembershipPlan.Price)</dd>
+        </dl>
+        <form method="post">
+            <input type="hidden" asp-for="MembershipPlan.Id" />
+            <button type="submit" class="btn btn-danger">تأیید</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">انصراف</a>
+        </form>
+    </div>
+</div>

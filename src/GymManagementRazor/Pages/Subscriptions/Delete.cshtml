@@ -1,0 +1,27 @@
+@page "{id:int}"
+@model GymManagementRazor.Pages.Subscriptions.DeleteModel
+@{
+    ViewData["Title"] = "حذف اشتراک";
+}
+
+<div class="card shadow-sm border-danger">
+    <div class="card-header">
+        <h1 class="h4 mb-0 text-danger">حذف اشتراک</h1>
+    </div>
+    <div class="card-body">
+        <p>آیا از حذف اشتراک زیر مطمئن هستید؟ پرداخت‌های مرتبط حذف نمی‌شوند و فقط ارتباط آن‌ها با این اشتراک قطع می‌شود.</p>
+        <dl class="row">
+            <dt class="col-sm-2">عضو</dt>
+            <dd class="col-sm-10">@Model.Subscription.Member?.FullName</dd>
+            <dt class="col-sm-2">پلن</dt>
+            <dd class="col-sm-10">@Model.Subscription.MembershipPlan?.Name</dd>
+            <dt class="col-sm-2">پایان</dt>
+            <dd class="col-sm-10">@PersianDateHelper.ToPersianDate(Model.Subscription.EndDate)</dd>
+        </dl>
+        <form method="post">
+            <input type="hidden" asp-for="Subscription.Id" />
+            <button type="submit" class="btn btn-danger">تأیید حذف</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">انصراف</a>
+        </form>
+    </div>
+</div>

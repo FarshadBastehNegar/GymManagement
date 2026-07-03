@@ -1,0 +1,58 @@
+@page "{id:int}"
+@model GymManagementRazor.Pages.Members.EditModel
+@{
+    ViewData["Title"] = "ویرایش عضو";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">ویرایش عضو</h1>
+    <a asp-page="Index" class="btn btn-outline-secondary">بازگشت</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <input type="hidden" asp-for="Member.Id" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Member.FirstName" class="form-label"></label>
+                <input asp-for="Member.FirstName" class="form-control" />
+                <span asp-validation-for="Member.FirstName" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Member.LastName" class="form-label"></label>
+                <input asp-for="Member.LastName" class="form-control" />
+                <span asp-validation-for="Member.LastName" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Member.Mobile" class="form-label"></label>
+                <input asp-for="Member.Mobile" class="form-control" />
+                <span asp-validation-for="Member.Mobile" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Member.NationalCode" class="form-label"></label>
+                <input asp-for="Member.NationalCode" class="form-control" />
+                <span asp-validation-for="Member.NationalCode" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Member.JoinDate" class="form-label"></label>
+                <input asp-for="Member.JoinDate" class="form-control" />
+                <span asp-validation-for="Member.JoinDate" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6 d-flex align-items-end">
+                <div class="form-check">
+                    <input asp-for="Member.IsActive" class="form-check-input" />
+                    <label asp-for="Member.IsActive" class="form-check-label"></label>
+                </div>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">ذخیره تغییرات</button>
+                <a asp-page="Index" class="btn btn-outline-secondary">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

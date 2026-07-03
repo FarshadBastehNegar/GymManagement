@@ -1,0 +1,62 @@
+@page
+@model GymManagementRazor.Pages.Payments.IndexModel
+@{
+    ViewData["Title"] = "پرداخت‌ها";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">مدیریت پرداخت‌ها</h1>
+        <p class="text-muted mb-0">ثبت و مشاهده پرداخت‌های اعضای باشگاه</p>
+    </div>
+    <a asp-page="Create" class="btn btn-primary">پرداخت جدید</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-12 col-md-8 col-lg-5">
+                <input asp-for="Search" class="form-control" placeholder="جستجو بر اساس عضو، موبایل یا کد پیگیری" />
+            </div>
+            <div class="col-12 col-md-auto">
+                <button class="btn btn-outline-primary" type="submit">جستجو</button>
+                <a asp-page="Index" class="btn btn-outline-secondary">پاک کردن</a>
+            </div>
+        </form>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>عضو</th>
+                        <th>اشتراک</th>
+                        <th>مبلغ</th>
+                        <th>تاریخ</th>
+                        <th>روش</th>
+                        <th>کد پیگیری</th>
+                        <th class="text-center">عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.Payments)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.Member?.FullName</td>
+                        <td>@(item.Subscription?.MembershipPlan?.Name ?? "-")</td>
+                        <td>@PersianDateHelper.ToCurrency(item.Amount)</td>
+                        <td>@PersianDateHelper.ToPersianDate(item.PaymentDate)</td>
+                        <td>@UiHelper.GetDisplayName(item.Method)</td>
+                        <td>@item.TrackingCode</td>
+                        <td class="text-center action-links">
+                            <a asp-page="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">جزئیات</a>
+                            <a asp-page="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">ویرایش</a>
+                            <a asp-page="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">حذف</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

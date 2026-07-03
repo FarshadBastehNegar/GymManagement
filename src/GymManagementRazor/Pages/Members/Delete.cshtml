@@ -1,0 +1,25 @@
+@page "{id:int}"
+@model GymManagementRazor.Pages.Members.DeleteModel
+@{
+    ViewData["Title"] = "حذف عضو";
+}
+
+<div class="card shadow-sm border-danger">
+    <div class="card-header">
+        <h1 class="h4 mb-0 text-danger">حذف عضو</h1>
+    </div>
+    <div class="card-body">
+        <p>آیا از حذف یا غیرفعال‌سازی عضو زیر مطمئن هستید؟</p>
+        <dl class="row">
+            <dt class="col-sm-2">نام کامل</dt>
+            <dd class="col-sm-10">@Model.Member.FullName</dd>
+            <dt class="col-sm-2">موبایل</dt>
+            <dd class="col-sm-10">@Model.Member.Mobile</dd>
+        </dl>
+        <form method="post">
+            <input type="hidden" asp-for="Member.Id" />
+            <button type="submit" class="btn btn-danger">تأیید</button>
+            <a asp-page="Index" class="btn btn-outline-secondary">انصراف</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,63 @@
+﻿@page
+@model GymManagementRazor.Pages.Authentication.LoginModel
+
+@{
+    ViewData["Title"] = "ورود";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-5 col-md-7">
+
+        <div class="text-center mb-4">
+            <h1 class="h3">ورود به سامانه</h1>
+            <p class="text-muted">نام کاربری و رمز عبور خود را وارد نمایید.</p>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+                <form method="post" class="row g-3">
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="col-12">
+                        <label asp-for="Input.UserName" class="form-label"></label>
+                        <input asp-for="Input.UserName" class="form-control" />
+                        <span asp-validation-for="Input.UserName" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <label asp-for="Input.Password" class="form-label"></label>
+                        <input asp-for="Input.Password" class="form-control" />
+                        <span asp-validation-for="Input.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-check">
+                            <input asp-for="Input.RememberMe" class="form-check-input" />
+                            <label asp-for="Input.RememberMe" class="form-check-label"></label>
+                        </div>
+                    </div>
+
+                    <div class="col-12 d-grid">
+                        <button type="submit" class="btn btn-primary">
+                            ورود
+                        </button>
+                    </div>
+
+                    <div class="col-12 text-center">
+                        <span>حساب کاربری ندارید؟</span>
+                        <a asp-page="/Authentication/Register">ثبت نام</a>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

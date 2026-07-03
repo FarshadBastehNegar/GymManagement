@@ -1,0 +1,128 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "داشبورد";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">داشبورد مدیریت باشگاه</h1>
+        <p class="text-muted mb-0">خلاصه وضعیت اعضا، اشتراک‌ها و پرداخت‌ها</p>
+    </div>
+    <a asp-page="/Members/Create" class="btn btn-primary">ثبت عضو جدید</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body">
+                <div class="stat-title">کل اعضا</div>
+                <div class="stat-value">@Model.TotalMembers</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body">
+                <div class="stat-title">اعضای فعال</div>
+                <div class="stat-value text-success">@Model.ActiveMembers</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body">
+                <div class="stat-title">اشتراک‌های فعال</div>
+                <div class="stat-value text-primary">@Model.ActiveSubscriptions</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-md-6 col-xl-3">
+        <div class="card stat-card shadow-sm">
+            <div class="card-body">
+                <div class="stat-title">مجموع پرداخت‌ها</div>
+                <div class="stat-value">@PersianDateHelper.ToCurrency(Model.TotalPayments)</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-xl-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0">آخرین پرداخت‌ها</h2>
+                <a asp-page="/Payments/Index" class="btn btn-sm btn-outline-secondary">مشاهده همه</a>
+            </div>
+            <div class="card-body">
+                @if (!Model.LastPayments.Any())
+                {
+                    <div class="text-muted">پرداختی ثبت نشده است.</div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>عضو</th>
+                                    <th>مبلغ</th>
+                                    <th>تاریخ</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var item in Model.LastPayments)
+                            {
+                                <tr>
+                                    <td>@item.Member?.FullName</td>
+                                    <td>@PersianDateHelper.ToCurrency(item.Amount)</td>
+                                    <td>@PersianDateHelper.ToPersianDate(item.PaymentDate)</td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-xl-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="h5 mb-0">اشتراک‌های نزدیک به پایان</h2>
+                <a asp-page="/Subscriptions/Index" class="btn btn-sm btn-outline-secondary">مشاهده همه</a>
+            </div>
+            <div class="card-body">
+                @if (!Model.ExpiringSubscriptions.Any())
+                {
+                    <div class="text-muted">اشتراک نزدیک به پایان وجود ندارد.</div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th>عضو</th>
+                                    <th>پلن</th>
+                                    <th>پایان</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            @foreach (var item in Model.ExpiringSubscriptions)
+                            {
+                                <tr>
+                                    <td>@item.Member?.FullName</td>
+                                    <td>@item.MembershipPlan?.Name</td>
+                                    <td>@PersianDateHelper.ToPersianDate(item.EndDate)</td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

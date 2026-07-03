@@ -1,0 +1,93 @@
+@page "{id:int}"
+@model GymManagementRazor.Pages.Members.DetailsModel
+@{
+    ViewData["Title"] = "جزئیات عضو";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">جزئیات عضو</h1>
+    <div>
+        <a asp-page="Edit" asp-route-id="@Model.Member.Id" class="btn btn-primary">ویرایش</a>
+        <a asp-page="Index" class="btn btn-outline-secondary">بازگشت</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header"><h2 class="h5 mb-0">مشخصات عضو</h2></div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5">نام کامل</dt>
+                    <dd class="col-7">@Model.Member.FullName</dd>
+                    <dt class="col-5">موبایل</dt>
+                    <dd class="col-7">@Model.Member.Mobile</dd>
+                    <dt class="col-5">کد ملی</dt>
+                    <dd class="col-7">@Model.Member.NationalCode</dd>
+                    <dt class="col-5">تاریخ عضویت</dt>
+                    <dd class="col-7">@PersianDateHelper.ToPersianDate(Model.Member.JoinDate)</dd>
+                    <dt class="col-5">وضعیت</dt>
+                    <dd class="col-7">@(Model.Member.IsActive ? "فعال" : "غیرفعال")</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm mb-3">
+            <div class="card-header"><h2 class="h5 mb-0">اشتراک‌ها</h2></div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>پلن</th>
+                                <th>شروع</th>
+                                <th>پایان</th>
+                                <th>وضعیت</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.Member.Subscriptions.OrderByDescending(x => x.StartDate))
+                        {
+                            <tr>
+                                <td>@item.MembershipPlan?.Name</td>
+                                <td>@PersianDateHelper.ToPersianDate(item.StartDate)</td>
+                                <td>@PersianDateHelper.ToPersianDate(item.EndDate)</td>
+                                <td><span class="badge @UiHelper.SubscriptionStatusBadgeClass(item.Status, item.EndDate)">@UiHelper.SubscriptionStatusText(item.Status, item.EndDate)</span></td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header"><h2 class="h5 mb-0">پرداخت‌ها</h2></div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>مبلغ</th>
+                                <th>تاریخ</th>
+                                <th>روش</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.Member.Payments.OrderByDescending(x => x.PaymentDate))
+                        {
+                            <tr>
+                                <td>@PersianDateHelper.ToCurrency(item.Amount)</td>
+                                <td>@PersianDateHelper.ToPersianDate(item.PaymentDate)</td>
+                                <td>@UiHelper.GetDisplayName(item.Method)</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

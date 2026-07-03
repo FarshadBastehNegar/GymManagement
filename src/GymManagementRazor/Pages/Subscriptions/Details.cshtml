@@ -1,0 +1,66 @@
+@page "{id:int}"
+@model GymManagementRazor.Pages.Subscriptions.DetailsModel
+@{
+    ViewData["Title"] = "جزئیات اشتراک";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">جزئیات اشتراک</h1>
+    <div>
+        <a asp-page="Edit" asp-route-id="@Model.Subscription.Id" class="btn btn-primary">ویرایش</a>
+        <a asp-page="Index" class="btn btn-outline-secondary">بازگشت</a>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-12 col-lg-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-header"><h2 class="h5 mb-0">اطلاعات اشتراک</h2></div>
+            <div class="card-body">
+                <dl class="row mb-0">
+                    <dt class="col-5">عضو</dt>
+                    <dd class="col-7">@Model.Subscription.Member?.FullName</dd>
+                    <dt class="col-5">پلن</dt>
+                    <dd class="col-7">@Model.Subscription.MembershipPlan?.Name</dd>
+                    <dt class="col-5">شروع</dt>
+                    <dd class="col-7">@PersianDateHelper.ToPersianDate(Model.Subscription.StartDate)</dd>
+                    <dt class="col-5">پایان</dt>
+                    <dd class="col-7">@PersianDateHelper.ToPersianDate(Model.Subscription.EndDate)</dd>
+                    <dt class="col-5">وضعیت</dt>
+                    <dd class="col-7"><span class="badge @UiHelper.SubscriptionStatusBadgeClass(Model.Subscription.Status, Model.Subscription.EndDate)">@UiHelper.SubscriptionStatusText(Model.Subscription.Status, Model.Subscription.EndDate)</span></dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header"><h2 class="h5 mb-0">پرداخت‌های مرتبط</h2></div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>مبلغ</th>
+                                <th>تاریخ</th>
+                                <th>روش</th>
+                                <th>کد پیگیری</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        @foreach (var item in Model.Subscription.Payments.OrderByDescending(x => x.PaymentDate))
+                        {
+                            <tr>
+                                <td>@PersianDateHelper.ToCurrency(item.Amount)</td>
+                                <td>@PersianDateHelper.ToPersianDate(item.PaymentDate)</td>
+                                <td>@UiHelper.GetDisplayName(item.Method)</td>
+                                <td>@item.TrackingCode</td>
+                            </tr>
+                        }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,62 @@
+@page
+@model GymManagementRazor.Pages.Subscriptions.IndexModel
+@{
+    ViewData["Title"] = "اشتراک‌ها";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h1 class="h3 mb-1">مدیریت اشتراک‌ها</h1>
+        <p class="text-muted mb-0">ثبت و کنترل اشتراک اعضای باشگاه</p>
+    </div>
+    <a asp-page="Create" class="btn btn-primary">اشتراک جدید</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header">
+        <form method="get" class="row g-2 align-items-center">
+            <div class="col-12 col-md-4">
+                <select asp-for="Status" asp-items="Html.GetEnumSelectList<SubscriptionStatus>()" class="form-select">
+                    <option value="">همه وضعیت‌ها</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-auto">
+                <button class="btn btn-outline-primary" type="submit">فیلتر</button>
+                <a asp-page="Index" class="btn btn-outline-secondary">پاک کردن</a>
+            </div>
+        </form>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>عضو</th>
+                        <th>پلن</th>
+                        <th>شروع</th>
+                        <th>پایان</th>
+                        <th>وضعیت</th>
+                        <th class="text-center">عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in Model.Subscriptions)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.Member?.FullName</td>
+                        <td>@item.MembershipPlan?.Name</td>
+                        <td>@PersianDateHelper.ToPersianDate(item.StartDate)</td>
+                        <td>@PersianDateHelper.ToPersianDate(item.EndDate)</td>
+                        <td><span class="badge @UiHelper.SubscriptionStatusBadgeClass(item.Status, item.EndDate)">@UiHelper.SubscriptionStatusText(item.Status, item.EndDate)</span></td>
+                        <td class="text-center action-links">
+                            <a asp-page="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-info">جزئیات</a>
+                            <a asp-page="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-primary">ویرایش</a>
+                            <a asp-page="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">حذف</a>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

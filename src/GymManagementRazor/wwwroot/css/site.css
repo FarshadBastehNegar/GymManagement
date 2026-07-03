@@ -1,0 +1,79 @@
+:root {
+    --page-bg: #f4f6f9;
+    --card-radius: 16px;
+}
+
+html {
+    font-size: 15px;
+}
+
+body {
+    margin: 0;
+    background: var(--page-bg);
+    font-family: Tahoma, Arial, sans-serif;
+    color: #1f2937;
+}
+
+.navbar-brand {
+    letter-spacing: -0.3px;
+}
+
+.card {
+    border: 0;
+    border-radius: var(--card-radius);
+}
+
+.card-header {
+    background: #fff;
+    border-bottom: 1px solid #eef0f3;
+    border-radius: var(--card-radius) var(--card-radius) 0 0 !important;
+}
+
+.table > :not(caption) > * > * {
+    padding: 0.9rem 0.75rem;
+}
+
+.table th {
+    font-weight: 700;
+    color: #374151;
+    background: #f9fafb;
+}
+
+.btn {
+    border-radius: 10px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+}
+
+.stat-card {
+    min-height: 125px;
+    display: flex;
+    align-items: center;
+}
+
+.stat-card .stat-title {
+    color: #6b7280;
+    font-size: 0.9rem;
+}
+
+.stat-card .stat-value {
+    font-weight: 800;
+    font-size: 1.75rem;
+    margin-top: 0.35rem;
+}
+
+.action-links a,
+.action-links button {
+    margin-inline-start: 0.25rem;
+}
+
+.footer {
+    background: #fff;
+}
+
+.validation-summary-errors ul {
+    margin-bottom: 0;
+}

@@ -1,0 +1,63 @@
+@page
+@model GymManagementRazor.Pages.Payments.CreateModel
+@{
+    ViewData["Title"] = "ثبت پرداخت جدید";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 mb-0">ثبت پرداخت جدید</h1>
+    <a asp-page="Index" class="btn btn-outline-secondary">بازگشت</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <form method="post" class="row g-3">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Payment.MemberId" class="form-label"></label>
+                <select asp-for="Payment.MemberId" asp-items="Model.MemberOptions" class="form-select">
+                    <option value="">انتخاب عضو</option>
+                </select>
+                <span asp-validation-for="Payment.MemberId" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Payment.SubscriptionId" class="form-label"></label>
+                <select asp-for="Payment.SubscriptionId" asp-items="Model.SubscriptionOptions" class="form-select"></select>
+                <span asp-validation-for="Payment.SubscriptionId" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="Payment.Amount" class="form-label"></label>
+                <input asp-for="Payment.Amount" class="form-control" id="amount"/>
+                <span asp-validation-for="Payment.Amount" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="Payment.PaymentDate" class="form-label"></label>
+                <input asp-for="Payment.PaymentDate" class="form-control" />
+                <span asp-validation-for="Payment.PaymentDate" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-4">
+                <label asp-for="Payment.Method" class="form-label"></label>
+                <select asp-for="Payment.Method" asp-items="Html.GetEnumSelectList<PaymentMethod>()" class="form-select"></select>
+                <span asp-validation-for="Payment.Method" class="text-danger"></span>
+            </div>
+            <div class="col-12 col-md-6">
+                <label asp-for="Payment.TrackingCode" class="form-label"></label>
+                <input asp-for="Payment.TrackingCode" class="form-control" />
+                <span asp-validation-for="Payment.TrackingCode" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="Payment.Description" class="form-label"></label>
+                <textarea asp-for="Payment.Description" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Payment.Description" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-primary">ثبت پرداخت</button>
+                <a asp-page="Index" class="btn btn-outline-secondary">انصراف</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
